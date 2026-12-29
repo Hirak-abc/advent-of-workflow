@@ -1,0 +1,11 @@
+# Run both apps: dapr run -f .
+version: 1
+apps:
+  - appID: station
+    appDirPath: ./station
+    # Fixed, so the management calls in the README have a known address.
+    daprHTTPPort: 3500
+    command: ["python", "app.py"]
+  - appID: hangar
+    appDirPath: ./hangar
+    command: ["python", "app.py"]
