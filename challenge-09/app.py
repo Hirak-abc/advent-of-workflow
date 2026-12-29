@@ -12,15 +12,20 @@ from pathlib import Path
 import dapr.ext.workflow as wf
 
 from route_v1 import plan_region, route_workflow_v1
+from route_v2 import check_airspace, region_workflow, route_workflow_v2
 
 INPUT_FILE = Path(__file__).with_name("input.json")
 
 runtime = wf.WorkflowRuntime()
+# v1 stays registered so routes already in flight can finish on its steps.
 runtime.register_workflow(route_workflow_v1, name="route-workflow-v1")
+runtime.register_workflow(route_workflow_v2, name="route-workflow-v2")
+runtime.register_workflow(region_workflow, name="region-workflow")
 runtime.register_activity(plan_region, name="plan-region")
+runtime.register_activity(check_airspace, name="check-airspace")
 
 # New routes start on this version, by its exact name.
-CURRENT_WORKFLOW = route_workflow_v1
+CURRENT_WORKFLOW = route_workflow_v2
 
 
 def main() -> None:
