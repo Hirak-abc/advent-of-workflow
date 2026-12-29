@@ -1,0 +1,11 @@
+# Load with: dapr run --config config.yaml
+apiVersion: dapr.io/v1alpha1
+kind: Configuration
+metadata:
+  name: deck-four
+spec:
+  workflow:
+    activityConcurrencyLimits:
+      # At most three assemblies at once, across every crate.
+      - name: assemble
+        maxConcurrent: 3
