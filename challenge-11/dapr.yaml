@@ -1,0 +1,11 @@
+# Run both apps: dapr run -f .
+version: 1
+apps:
+  - appID: station
+    appDirPath: ./station
+    # Fixed, so the confirmation call in the README has a known address.
+    daprHTTPPort: 3500
+    command: ["python", "app.py"]
+  - appID: southern-workshop
+    appDirPath: ./southern-workshop
+    command: ["python", "app.py"]
